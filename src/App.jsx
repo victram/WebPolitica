@@ -5,6 +5,7 @@ import EventCard from './components/EventCard.jsx';
 import GovBar from './components/GovBar.jsx';
 import { Proposals, Balance } from './components/Legislatura.jsx';
 import Logo from './components/Logo.jsx';
+import Stats from './components/Stats.jsx';
 
 function readTheme() {
   try {
@@ -17,6 +18,26 @@ function readTheme() {
 export default function App() {
   const [order, setOrder] = useState('asc');
   const [theme, setTheme] = useState(readTheme);
+  const [view, setView] = useState('timeline');
+  const [jump, setJump] = useState(null);
+
+  // Desde las estadísticas: volver a la cronología y saltar al año pulsado.
+  const goToYear = (y) => {
+    setView('timeline');
+    setJump(String(y));
+  };
+  useEffect(() => {
+    if (view !== 'timeline' || !jump) return;
+    const el = document.getElementById(`y${jump}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    setJump(null);
+  }, [view, jump]);
+
+  const switchView = (v) => {
+    setView(v);
+    const bar = document.querySelector('.controls');
+    if (bar && window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop });
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -101,10 +122,30 @@ export default function App() {
       <div className="controls">
         <div className="controls-inner">
           <div className="row">
-            <span className="controls-label">Gobiernos</span>
-            <button className="ghost" onClick={() => setOrder(order === 'asc' ? 'desc' : 'asc')}>
-              {order === 'asc' ? '↓ Más antiguo primero' : '↑ Más reciente primero'}
-            </button>
+            <div className="seg" role="tablist" aria-label="Vista">
+              <button
+                role="tab"
+                aria-selected={view === 'timeline'}
+                className={view === 'timeline' ? 'on' : ''}
+                onClick={() => switchView('timeline')}
+              >
+                Cronología
+              </button>
+              <button
+                role="tab"
+                aria-selected={view === 'stats'}
+                className={view === 'stats' ? 'on' : ''}
+                onClick={() => switchView('stats')}
+              >
+                Estadísticas
+              </button>
+            </div>
+            {view === 'timeline' && <span className="controls-label">Gobiernos</span>}
+            {view === 'timeline' && (
+              <button className="ghost" onClick={() => setOrder(order === 'asc' ? 'desc' : 'asc')}>
+                {order === 'asc' ? '↓ Más antiguo primero' : '↑ Más reciente primero'}
+              </button>
+            )}
             <button
               className="ghost icon"
               title="Cambiar tema"
@@ -113,11 +154,13 @@ export default function App() {
               {theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🌓'}
             </button>
           </div>
-          <GovBar from={firstYear} to={lastYear} years={byYear.map(([y]) => y)} />
+          {view === 'timeline' && <GovBar from={firstYear} to={lastYear} years={byYear.map(([y]) => y)} />}
         </div>
       </div>
 
-      <main className="timeline">
+      {view === 'stats' && <Stats onYear={goToYear} />}
+
+      <main className="timeline" hidden={view !== 'timeline'}>
         {byYear.map(([year, list]) => (
           <section key={year} id={`y${year}`} className="year">
             <h2 className="year-label">

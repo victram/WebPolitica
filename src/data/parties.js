@@ -11,9 +11,9 @@ export const PARTIES = {
   Vox: { name: 'Vox', color: '#63be21' },
   Sumar: { name: 'Sumar', color: '#e51c55' },
   IU: { name: 'Izquierda Unida', color: '#b5121b' },
-  CiU: { name: 'CiU', color: '#18307b' },
-  DL: { name: 'Democràcia i Llibertat', color: '#18307b' },
-  CDC: { name: 'CDC', color: '#18307b' },
+  CiU: { name: 'CiU / Convergència', color: '#2c4aa0' },
+  DL: { name: 'Democràcia i Llibertat', color: '#2c4aa0' },
+  CDC: { name: 'CDC', color: '#2c4aa0' },
   JxCat: { name: 'Junts', color: '#20c0b2' },
   Junts: { name: 'Junts', color: '#20c0b2' },
   JxSi: { name: 'Junts pel Sí', color: '#3ab6a5' },
@@ -37,6 +37,8 @@ export const PARTIES = {
   UxE: { name: 'Unidas por Extremadura', color: '#7a3e73' },
   UPL: { name: 'UPL', color: '#a8306b' },
   SoriaYa: { name: 'Soria ¡Ya!', color: '#2a7a3b' },
+  Varios: { name: 'Varios partidos', color: '#b07c3c' },
+  CasaReal: { name: 'Casa Real', color: '#8a5cc2' },
   Otros: { name: 'Otros', color: '#9aa0a6' },
 };
 

@@ -1,7 +1,18 @@
 import { useState } from 'react';
 import { STATS, YEARS } from '../data/stats.js';
 import { mergedGovernments } from '../data/governments.js';
-import { partyColor } from '../data/parties.js';
+import { partyColor, partyName } from '../data/parties.js';
+
+// En la tabla, el total de corrupción va con el desglose por partido: "3 (PP 2, PSOE 1)".
+function cell(s, y) {
+  const v = s.values[y].toLocaleString('es-ES', { maximumFractionDigits: 1 });
+  if (s.kind !== 'stack' || !s.values[y]) return v;
+  const parts = s.order
+    .map((p) => [p, s.stack[y].filter((it) => it.party === p).length])
+    .filter(([, n]) => n)
+    .map(([p, n]) => `${partyName(p)} ${n}`);
+  return `${v} (${parts.join(', ')})`;
+}
 import StatChart, { govAt } from './StatChart.jsx';
 
 export default function Stats({ onYear }) {
@@ -63,7 +74,7 @@ export default function Stats({ onYear }) {
                     </td>
                     {STATS.map((s) => (
                       <td key={s.id} className="num">
-                        {s.values[y].toLocaleString('es-ES', { maximumFractionDigits: 1 })}
+                        {cell(s, y)}
                       </td>
                     ))}
                   </tr>
@@ -81,7 +92,20 @@ export default function Stats({ onYear }) {
                 <span className="stat-unit">{s.unit}</span>
               </header>
               <p className="stat-note">{s.note}</p>
+              <p className="stat-explain">
+                <strong>¿Qué significa?</strong> {s.explain}
+              </p>
               <StatChart stat={s} onYear={onYear} />
+              {s.kind === 'stack' && (
+                <div className="stack-legend">
+                  {s.order.map((p) => (
+                    <span key={p}>
+                      <i style={{ background: partyColor(p) }} />
+                      {partyName(p)}
+                    </span>
+                  ))}
+                </div>
+              )}
               <p className="stat-src">Fuente: {s.source}</p>
             </article>
           ))}
@@ -90,8 +114,7 @@ export default function Stats({ onYear }) {
 
       <p className="stats-foot">
         Series oficiales contrastadas en noviembre de 2026 (INE, Banco de España y Ministerio de Vivienda),
-        redondeadas a un decimal. El paro de 2000 y 2001 usa la metodología anterior de la EPA. Los datos y sus
-        fuentes están en <code>src/data/stats.js</code>.
+        redondeadas a un decimal. El paro de 2000 y 2001 usa la metodología anterior de la EPA.
       </p>
     </section>
   );

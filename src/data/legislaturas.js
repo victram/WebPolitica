@@ -1,12 +1,12 @@
 // Propuestas electorales y balance de cada legislatura.
 //
 // - `election`: fecha de las generales que abren la legislatura (debe coincidir con
-//   un evento de `events.js`). Justo después de ese evento se muestran las propuestas.
+//   un hecho de la cronología). Justo después de ese hecho se muestran las propuestas.
 // - `end`: fecha en que termina la legislatura. Justo antes se muestra el balance.
 // - `proposals`: propuestas principales de los dos grandes partidos (no todo el programa).
 // - `balance`: qué hizo el ganador con sus propuestas. Estado: 'si' | 'parcial' | 'no'.
 //   Las legislaturas sin gobierno salido de las urnas (2015-16 y abril-nov 2019) no llevan balance.
-// - `news`: las tres noticias más importantes de la legislatura (fechas de `events.js`).
+// - `news`: las tres noticias más importantes de la legislatura (fechas de hechos de la cronología).
 // - `sources`: de dónde salen los datos. Conviene contrastarlos antes de citarlos.
 
 export const LEGISLATURAS = [

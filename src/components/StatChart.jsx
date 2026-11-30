@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { YEARS } from '../data/stats.js';
 import { GOVERNMENTS } from '../data/governments.js';
-import { partyColor } from '../data/parties.js';
+import { partyColor, partyName } from '../data/parties.js';
 
 const W = 560;
 const H = 230;
@@ -123,7 +123,34 @@ export default function StatChart({ stat, onYear }) {
         {/* Hairline del año señalado */}
         {hover != null && <line x1={xOf(hover)} x2={xOf(hover)} y1={M.t} y2={H - M.b} className="hair" />}
 
-        {stat.kind === 'bar' ? (
+        {stat.kind === 'stack' ? (
+          vals.map((v, i) => {
+            const items = stat.stack[YEARS[i]];
+            const parts = stat.order
+              .map((p) => [p, items.filter((it) => it.party === p).length])
+              .filter(([, n]) => n > 0);
+            let acc = 0;
+            const x = xOf(i) - BAND * 0.32;
+            const w = BAND * 0.64;
+            return (
+              <g key={i} className={`stack ${hover === i ? 'on' : ''}`}>
+                {parts.map(([p, n], k) => {
+                  const y0 = yOf(acc);
+                  acc += n;
+                  const y1 = yOf(acc);
+                  const top = k === parts.length - 1;
+                  // 2 px de separación entre segmentos (color de la superficie)
+                  const gap = k > 0 ? 1 : 0;
+                  return top ? (
+                    <path key={p} d={barPath(x, w, y0 - gap, y1)} fill={partyColor(p)} />
+                  ) : (
+                    <rect key={p} x={x} y={y1 + 1} width={w} height={Math.max(0, y0 - y1 - 1 - gap)} fill={partyColor(p)} />
+                  );
+                })}
+              </g>
+            );
+          })
+        ) : stat.kind === 'bar' ? (
           vals.map((v, i) => (
             <path
               key={i}
@@ -156,9 +183,24 @@ export default function StatChart({ stat, onYear }) {
       </svg>
 
       {hover != null && (
-        <div className="tip" style={{ left: `${(xOf(hover) / W) * 100}%` }} role="status">
+        <div
+          className="tip"
+          style={{
+            left: `${(xOf(hover) / W) * 100}%`,
+            // En los extremos el cuadro se alinea hacia dentro para no salirse de la tarjeta
+            transform: hover < 6 ? 'translateX(-12%)' : hover > YEARS.length - 7 ? 'translateX(-88%)' : 'translateX(-50%)',
+          }}
+          role="status"
+        >
           <strong>{stat.fmt(hv)}</strong>
           <span>{YEARS[hover]}</span>
+          {stat.kind === 'stack' &&
+            stat.stack[YEARS[hover]].map((it) => (
+              <span key={it.title} className="tip-case">
+                <i style={{ background: partyColor(it.party) }} />
+                <b>{partyName(it.party)}:</b> {it.title}
+              </span>
+            ))}
           {hg && (
             <span className="tip-gov">
               <i style={{ background: partyColor(hg.party) }} />

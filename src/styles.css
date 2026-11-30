@@ -571,10 +571,15 @@ input[type='search']:focus {
   font-size: 13px;
   border-top: 1px solid var(--line);
 }
-.foot code {
+.foot p {
+  margin: 0 0 10px;
+}
+.foot .foot-2026 {
+  color: var(--ink-2);
   background: var(--bg-2);
-  padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0;
 }
 
 /* ───── Barra de gobiernos ───── */
@@ -1172,4 +1177,97 @@ input[type='search']:focus {
   .chart .dlabel {
     font-size: 17px;
   }
+}
+
+/* ───── Fotos de los hechos ───── */
+.photo {
+  margin: 12px 0 0;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bg-2);
+}
+.photo figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.photo .credit {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.photo .credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Explicación de cada estadística y corrupción por partido */
+.stat-explain {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: var(--bg-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.stat-explain strong {
+  color: var(--ink);
+}
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.stack-legend span,
+.tip-case {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.stack-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  align-self: center;
+}
+.tip-case {
+  display: block !important;
+  white-space: normal;
+  width: 250px;
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 4px;
+}
+.tip-case i {
+  margin-right: 6px;
+}
+.tip-case i {
+  flex: none;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+  transform: translateY(-3px);
+}
+.tip-case b {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chart .stack.on {
+  filter: brightness(1.12);
 }

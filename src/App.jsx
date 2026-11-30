@@ -183,9 +183,15 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        Cronología elaborada a partir de datos públicos (resultados oficiales del Ministerio del Interior y
-        parlamentos autonómicos, prensa). Los porcentajes están redondeados. Si detectas un error, edita{' '}
-        <code>src/data/events.js</code> o <code>src/data/legislaturas.js</code>.
+        <p>
+          Cronología elaborada a partir de datos públicos (resultados oficiales del Ministerio del Interior, INE,
+          Banco de España y prensa). Los porcentajes están redondeados. Las fotos proceden de Wikimedia Commons y
+          cada una cita debajo su autor y su licencia.
+        </p>
+        <p className="foot-2026">
+          <strong>Año 2026:</strong> la cronología de 2026 se aplica desde el 1 de enero hasta el cierre del acta
+          de las próximas elecciones generales y la formación de un nuevo gobierno.
+        </p>
       </footer>
     </div>
   );

@@ -73,6 +73,11 @@ button {
   margin: 0 auto;
   padding: 56px 16px 40px;
 }
+.brand {
+  margin: 0 0 18px;
+  color: var(--ink);
+  line-height: 0;
+}
 .kicker {
   margin: 0 0 6px;
   text-transform: uppercase;

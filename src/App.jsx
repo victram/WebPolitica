@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { EVENTS } from './data/events.js';
 import { CATEGORIES, CATEGORY_ORDER } from './data/categories.js';
 import EventCard from './components/EventCard.jsx';
+import Logo from './components/Logo.jsx';
 
 const norm = (s) =>
   (s || '')
@@ -87,6 +88,9 @@ export default function App() {
     <div className="app">
       <header className="hero">
         <div className="hero-inner">
+          <div className="brand">
+            <Logo size={96} />
+          </div>
           <p className="kicker">Cronología · España {firstYear}–{lastYear}</p>
           <h1>Crónica Política</h1>
           <p className="lede">

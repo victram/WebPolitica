@@ -660,17 +660,6 @@ input[type='search']:focus {
   top: 3px;
   color: var(--ink);
 }
-.tick.current::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translate(-50%, -50%);
-}
 
 /* ───── Propuestas y balance ───── */
 .leg-kicker {

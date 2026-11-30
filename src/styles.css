@@ -331,8 +331,10 @@ input[type='search']:focus {
 .event.is-block .conn-side {
   display: none;
 }
+/* La curva acaba en y=48 del SVG: con top 6px cae justo en el borde superior de la
+   tarjeta (54px) y el tramo recto final queda dentro de ese borde, sin escalón. */
 .conn-up {
-  top: 4px;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
 }

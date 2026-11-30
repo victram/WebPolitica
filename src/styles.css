@@ -297,37 +297,46 @@ input[type='search']:focus {
 .event.right {
   margin-left: 50%;
 }
-.event .dot {
+.anchor {
+  scroll-margin-top: 150px;
+}
+
+/* Conector metaball: la línea de color se une al punto de la línea del tiempo */
+.conn {
   position: absolute;
-  top: 14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 2px solid var(--cat);
-  display: grid;
-  place-items: center;
-  font-size: 15px;
   z-index: 2;
+  overflow: visible;
 }
-.event.left .dot {
-  right: -17px;
+.conn path {
+  fill: var(--cat);
 }
-.event.right .dot {
-  left: -17px;
+.conn circle {
+  fill: var(--card);
 }
-.event.is-election {
+.conn-side {
+  top: 11px;
+}
+.event.left .conn-side {
+  right: -14px;
+}
+.event.right .conn-side {
+  left: -14px;
+  transform: scaleX(-1);
+}
+.event.is-block {
   width: 100%;
   margin: 0;
-  padding: 50px 0 26px;
+  padding: 54px 0 26px;
 }
-.event.is-election .dot {
+.event.is-block .conn-side {
+  display: none;
+}
+.conn-up {
+  top: 4px;
   left: 50%;
-  right: auto;
-  top: 6px;
   transform: translateX(-50%);
 }
-.event.is-election .card {
+.event.is-block .card {
   max-width: 880px;
   margin: 0 auto;
 }
@@ -335,10 +344,18 @@ input[type='search']:focus {
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--cat);
   border-radius: var(--radius);
   padding: 14px 18px 16px;
   box-shadow: var(--shadow);
+}
+.event.left .card {
+  border-right: 4px solid var(--cat);
+}
+.event.right .card {
+  border-left: 4px solid var(--cat);
+}
+.event.is-block .card {
+  border-top: 4px solid var(--cat);
 }
 .card header {
   display: flex;
@@ -555,6 +572,255 @@ input[type='search']:focus {
   border-radius: 4px;
 }
 
+/* ───── Barra de gobiernos ───── */
+.controls-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-right: auto;
+  align-self: center;
+}
+.govbar {
+  position: relative;
+  padding-bottom: 4px;
+}
+.gov-blocks {
+  position: relative;
+  height: 44px;
+}
+.gov {
+  position: absolute;
+  top: 0;
+  height: 44px;
+  padding: 0 2px 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--party);
+  min-width: 0;
+}
+.gov-years {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+.gov-bar {
+  display: block;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--party);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gov:hover .gov-bar {
+  filter: brightness(1.08);
+}
+.gov-ticks {
+  position: relative;
+  height: 22px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.tick {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.tick:hover {
+  color: var(--ink);
+}
+.tick.off {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ───── Propuestas y balance ───── */
+.leg-kicker {
+  margin: 0 0 4px !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3) !important;
+}
+.leg-note {
+  font-size: 14px;
+  margin: 4px 0 0 !important;
+}
+.prop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.prop-col {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.prop-col header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.prop-col .swatch {
+  background: var(--party);
+}
+.prop-leader {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.prop-win {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #fff;
+}
+.prop-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prop-col li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.prop-col li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--party);
+}
+.bal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.bal-counts {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.bal-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bal-list li {
+  display: grid;
+  grid-template-columns: 96px minmax(160px, 1fr) 1.3fr;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+}
+.bal-status {
+  justify-self: start;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.bal-note {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.news-kicker {
+  margin-top: 16px !important;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.news-list {
+  list-style: none;
+  counter-reset: n;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.news-list li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+}
+.news-list li::before {
+  content: counter(n);
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--line);
+}
+.news-list a {
+  color: inherit;
+  text-decoration: none;
+}
+.news-list a:hover strong {
+  text-decoration: underline;
+}
+.news-list time {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.sources {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.sources summary {
+  cursor: pointer;
+}
+.sources ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.sources a {
+  color: var(--ink-2);
+}
+
 /* ───── Móvil ───── */
 @media (max-width: 760px) {
   html {
@@ -602,19 +868,44 @@ input[type='search']:focus {
   .event,
   .event.left,
   .event.right,
-  .event.is-election {
+  .event.is-block {
     width: 100%;
     margin: 0;
-    padding: 0 0 18px 52px;
+    padding: 0 0 18px 67px;
   }
-  .event .dot,
-  .event.left .dot,
-  .event.right .dot,
-  .event.is-election .dot {
-    left: 0;
+  .event .card,
+  .event.left .card,
+  .event.right .card,
+  .event.is-block .card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--cat);
+  }
+  .event .conn-side,
+  .event.left .conn-side,
+  .event.is-block .conn-side {
+    display: block;
+    left: 19px;
     right: auto;
-    top: 12px;
-    transform: none;
+    top: 11px;
+    transform: scaleX(-1);
+  }
+  .event.is-block .conn-up {
+    display: none;
+  }
+  .prop-grid {
+    grid-template-columns: 1fr;
+  }
+  .bal-list li {
+    grid-template-columns: auto 1fr;
+  }
+  .bal-note {
+    grid-column: 1 / -1;
+  }
+  .gov-ticks .tick:not(:nth-child(4n + 1)) {
+    display: none;
+  }
+  .gov-bar {
+    font-size: 10px;
   }
   .election-body {
     grid-template-columns: 1fr;

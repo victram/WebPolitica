@@ -1,16 +1,16 @@
 import { CATEGORIES } from '../data/categories.js';
 import ElectionResult from './ElectionResult.jsx';
+import Connector from './Connector.jsx';
 
 const fmtDate = (iso) =>
   new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function EventCard({ ev, side }) {
   const cat = CATEGORIES[ev.cat];
+  const block = Boolean(ev.election);
   return (
-    <article className={`event ${side} ${ev.election ? 'is-election' : ''}`} style={{ '--cat': cat.color }}>
-      <span className="dot" aria-hidden="true">
-        {cat.icon}
-      </span>
+    <article className={`event ${block ? 'is-block' : side}`} style={{ '--cat': cat.color }}>
+      <Connector vertical={block} />
       <div className="card">
         <header>
           <time dateTime={ev.date}>{fmtDate(ev.date)}</time>

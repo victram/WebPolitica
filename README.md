@@ -25,6 +25,8 @@ Todos los hechos están en [`src/data/events.js`](src/data/events.js). Para aña
 }
 ```
 
+Las propuestas electorales de PP y PSOE y el balance de cada legislatura (promesas cumplidas, parciales o no cumplidas y las 3 noticias principales) están en [`src/data/legislaturas.js`](src/data/legislaturas.js), con sus fuentes. Los gobiernos de la barra de años están en [`src/data/governments.js`](src/data/governments.js).
+
 Las elecciones generales llevan además un objeto `election` con los resultados `[partido, escaños, % voto, candidato]`. Los colores de los partidos están en `src/data/parties.js`.
 
 Los datos se han recopilado de fuentes públicas; conviene contrastarlos antes de citarlos.

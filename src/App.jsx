@@ -1,14 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { EVENTS } from './data/events.js';
-import { CATEGORIES, CATEGORY_ORDER } from './data/categories.js';
+import { LEGISLATURAS } from './data/legislaturas.js';
 import EventCard from './components/EventCard.jsx';
+import GovBar from './components/GovBar.jsx';
+import { Proposals, Balance } from './components/Legislatura.jsx';
 import Logo from './components/Logo.jsx';
-
-const norm = (s) =>
-  (s || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
 
 function readTheme() {
   try {
@@ -19,9 +15,6 @@ function readTheme() {
 }
 
 export default function App() {
-  const [active, setActive] = useState(() => new Set(CATEGORY_ORDER));
-  const [scope, setScope] = useState('all');
-  const [query, setQuery] = useState('');
   const [order, setOrder] = useState('asc');
   const [theme, setTheme] = useState(readTheme);
 
@@ -36,31 +29,28 @@ export default function App() {
     }
   }, [theme]);
 
-  const filtered = useMemo(() => {
-    const q = norm(query.trim());
-    const list = EVENTS.filter((e) => {
-      if (!active.has(e.cat)) return false;
-      const sc = e.scope || 'es';
-      if (scope !== 'all' && sc !== scope) return false;
-      if (!q) return true;
-      const hay = norm(
-        [e.title, e.desc, e.election?.outcome, ...(e.election?.results || []).map((r) => r[3])].join(' '),
-      );
-      return hay.includes(q);
+  // Hechos + bloques de legislatura (propuestas tras las elecciones, balance al final).
+  // `k` desempata los del mismo día: balance, elecciones, propuestas y el resto.
+  const items = useMemo(() => {
+    const list = EVENTS.map((e) => ({ kind: 'event', date: e.date, k: e.election ? 1 : 3, ev: e }));
+    LEGISLATURAS.forEach((leg) => {
+      list.push({ kind: 'proposals', date: leg.election, k: 2, leg });
+      if (leg.balance) list.push({ kind: 'balance', date: leg.end, k: 0, leg });
     });
-    list.sort((a, b) => (order === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
+    const cmp = (a, b) => a.date.localeCompare(b.date) || a.k - b.k;
+    list.sort((a, b) => (order === 'asc' ? cmp(a, b) : cmp(b, a)));
     return list;
-  }, [active, scope, query, order]);
+  }, [order]);
 
   const byYear = useMemo(() => {
     const m = new Map();
-    filtered.forEach((e) => {
-      const y = e.date.slice(0, 4);
+    items.forEach((it) => {
+      const y = it.date.slice(0, 4);
       if (!m.has(y)) m.set(y, []);
-      m.get(y).push(e);
+      m.get(y).push(it);
     });
     return [...m.entries()];
-  }, [filtered]);
+  }, [items]);
 
   const counts = useMemo(() => {
     const c = {};
@@ -68,21 +58,11 @@ export default function App() {
     return c;
   }, []);
 
-  const toggle = (cat) =>
-    setActive((prev) => {
-      const next = new Set(prev);
-      if (next.has(cat)) next.delete(cat);
-      else next.add(cat);
-      return next;
-    });
-
-  const only = (cat) => setActive(new Set([cat]));
-  const all = () => setActive(new Set(CATEGORY_ORDER));
-
   const firstYear = EVENTS.reduce((m, e) => (e.date < m ? e.date : m), '9999').slice(0, 4);
-  const lastYear = EVENTS.reduce((m, e) => (e.date > m ? e.date : m), '0000').slice(0, 4);
+  const lastYear = items.reduce((m, e) => (e.date > m ? e.date : m), '0000').slice(0, 4);
 
   let idx = 0;
+  const seen = new Set();
 
   return (
     <div className="app">
@@ -121,24 +101,7 @@ export default function App() {
       <div className="controls">
         <div className="controls-inner">
           <div className="row">
-            <input
-              type="search"
-              placeholder="Buscar: Gürtel, Sánchez, Angrois, amnistía…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label="Buscar en la cronología"
-            />
-            <div className="seg" role="group" aria-label="Ámbito">
-              {[
-                ['all', 'Todo'],
-                ['es', 'España'],
-                ['int', 'Internacional'],
-              ].map(([v, l]) => (
-                <button key={v} className={scope === v ? 'on' : ''} onClick={() => setScope(v)}>
-                  {l}
-                </button>
-              ))}
-            </div>
+            <span className="controls-label">Gobiernos</span>
             <button className="ghost" onClick={() => setOrder(order === 'asc' ? 'desc' : 'asc')}>
               {order === 'asc' ? '↓ Más antiguo primero' : '↑ Más reciente primero'}
             </button>
@@ -150,44 +113,28 @@ export default function App() {
               {theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🌓'}
             </button>
           </div>
-          <div className="chips">
-            <button className={`chip all ${active.size === CATEGORY_ORDER.length ? 'on' : ''}`} onClick={all}>
-              Todas
-            </button>
-            {CATEGORY_ORDER.map((c) => (
-              <button
-                key={c}
-                className={`chip ${active.has(c) ? 'on' : ''}`}
-                style={{ '--cat': CATEGORIES[c].color }}
-                onClick={() => toggle(c)}
-                onDoubleClick={() => only(c)}
-                title="Clic: activar/desactivar · Doble clic: ver solo esta categoría"
-              >
-                <span>{CATEGORIES[c].icon}</span> {CATEGORIES[c].label}
-                <em>{counts[c] || 0}</em>
-              </button>
-            ))}
-          </div>
-          <nav className="years" aria-label="Saltar a año">
-            {byYear.map(([y]) => (
-              <a key={y} href={`#y${y}`}>
-                {y}
-              </a>
-            ))}
-          </nav>
+          <GovBar from={firstYear} to={lastYear} years={byYear.map(([y]) => y)} />
         </div>
       </div>
 
       <main className="timeline">
-        {byYear.length === 0 && <p className="empty">No hay resultados con estos filtros.</p>}
-        {byYear.map(([year, evs]) => (
+        {byYear.map(([year, list]) => (
           <section key={year} id={`y${year}`} className="year">
             <h2 className="year-label">
               <span>{year}</span>
             </h2>
-            {evs.map((ev) => (
-              <EventCard key={ev.date + ev.title} ev={ev} side={idx++ % 2 === 0 ? 'left' : 'right'} />
-            ))}
+            {list.map((it) => {
+              if (it.kind === 'proposals') return <Proposals key={`p${it.leg.id}`} leg={it.leg} />;
+              if (it.kind === 'balance') return <Balance key={`b${it.leg.id}`} leg={it.leg} />;
+              const id = seen.has(it.date) ? undefined : `ev-${it.date}`;
+              seen.add(it.date);
+              const side = it.ev.election ? 'center' : idx++ % 2 === 0 ? 'left' : 'right';
+              return (
+                <div key={it.date + it.ev.title} id={id} className="anchor">
+                  <EventCard ev={it.ev} side={side} />
+                </div>
+              );
+            })}
           </section>
         ))}
       </main>
@@ -195,7 +142,7 @@ export default function App() {
       <footer className="foot">
         Cronología elaborada a partir de datos públicos (resultados oficiales del Ministerio del Interior y
         parlamentos autonómicos, prensa). Los porcentajes están redondeados. Si detectas un error, edita{' '}
-        <code>src/data/events.js</code>.
+        <code>src/data/events.js</code> o <code>src/data/legislaturas.js</code>.
       </footer>
     </div>
   );

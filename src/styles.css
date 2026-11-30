@@ -653,6 +653,24 @@ input[type='search']:focus {
   opacity: 0.4;
   cursor: default;
 }
+/* Año que se está leyendo al hacer scroll */
+.tick.current {
+  font-weight: 800;
+  font-size: 12.5px;
+  top: 3px;
+  color: var(--ink);
+}
+.tick.current::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
 
 /* ───── Propuestas y balance ───── */
 .leg-kicker {
@@ -905,6 +923,9 @@ input[type='search']:focus {
   }
   .gov-ticks .tick:not(:nth-child(4n + 1)) {
     display: none;
+  }
+  .gov-ticks .tick.current {
+    display: block;
   }
   .gov-bar {
     font-size: 10px;

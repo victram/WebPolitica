@@ -1,7 +1,39 @@
+import { useEffect, useState } from 'react';
 import { mergedGovernments } from '../data/governments.js';
 import { partyColor, partyName } from '../data/parties.js';
 
 const toT = (iso) => new Date(iso + 'T12:00:00').getTime();
+
+// Año que se está leyendo: el de la última sección cuyo inicio ya ha pasado por
+// debajo de la barra fija de arriba (sirve también con el orden invertido).
+function useCurrentYear(years) {
+  const [current, setCurrent] = useState(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const bar = document.querySelector('.controls');
+      const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 80;
+      let found = null;
+      document.querySelectorAll('.timeline > .year').forEach((sec) => {
+        if (sec.getBoundingClientRect().top <= line) found = sec.id.slice(1);
+      });
+      setCurrent(found);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [years.join()]);
+  return current;
+}
 
 // Barra de años con los gobiernos: un bloque por presidente y partido, juntando
 // sus legislaturas seguidas. Al pulsar un bloque o un año se salta a ese año.
@@ -11,6 +43,7 @@ export default function GovBar({ from, to, years }) {
   const span = end - start;
   const pct = (t) => ((Math.min(Math.max(t, start), end) - start) / span) * 100;
   const present = new Set(years);
+  const current = useCurrentYear(years);
 
   const go = (y) => {
     const target = [...years].sort().find((x) => x >= String(y));
@@ -51,7 +84,8 @@ export default function GovBar({ from, to, years }) {
         {ticks.map((y) => (
           <button
             key={y}
-            className={`tick ${present.has(String(y)) ? '' : 'off'}`}
+            className={`tick ${present.has(String(y)) ? '' : 'off'} ${current === String(y) ? 'current' : ''}`}
+            aria-current={current === String(y) ? 'true' : undefined}
             style={{ left: `${pct(toT(`${y}-01-01`))}%` }}
             onClick={() => go(y)}
             disabled={!present.has(String(y))}

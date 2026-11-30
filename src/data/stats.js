@@ -80,7 +80,7 @@ export const STATS = [
     kind: 'line',
     note: 'Valor tasado medio del metro cuadrado de la vivienda libre (media anual).',
     explain:
-      'Cuánto cuesta de media cada metro cuadrado de una vivienda según las tasaciones. Si sube más deprisa que los sueldos, comprar casa es más difícil. Tras la burbuja (pico en 2008) bajó hasta 2014; desde 2022 vuelve a subir con fuerza y ya supera el máximo de 2008.',
+      'Lo que cuesta de media cada metro cuadrado de vivienda. Si sube más que los sueldos, comprar casa es más difícil.',
     source: 'Ministerio de Vivienda y Agenda Urbana, vía Banco de España',
     values: series([
       880, 967, 1119, 1316, 1546, 1761, 1944, 2056, 2071, 1917, 1843, 1740, 1588, 1495, 1459, 1475, 1503, 1539,
@@ -95,7 +95,7 @@ export const STATS = [
     kind: 'line',
     note: 'Población de nacionalidad extranjera sobre el total (Padrón a 1 de enero).',
     explain:
-      'Qué parte de los empadronados no tiene nacionalidad española. No cuenta a quienes ya se han nacionalizado ni a quien no se empadrona. Creció mucho en el boom (2000-2008), bajó con la crisis porque muchos se fueron o se nacionalizaron, y vuelve a subir desde 2018.',
+      'De cada 100 personas empadronadas, cuántas no tienen nacionalidad española.',
     source: 'INE, Estadística del Padrón Continuo',
     values: series([
       2.3, 3.3, 4.7, 6.2, 7.0, 8.5, 9.3, 10.0, 11.4, 12.1, 12.2, 12.2, 12.1, 11.8, 10.7, 10.1, 9.9, 9.8, 10.1,
@@ -110,7 +110,7 @@ export const STATS = [
     kind: 'bar',
     note: 'Variación media anual del IPC.',
     explain:
-      'La inflación es cuánto suben los precios de lo que compra una familia (comida, luz, transporte...) respecto al año anterior. Un 3 % significa que lo que costaba 100 € cuesta 103 €: con el mismo sueldo se puede comprar menos. Si es negativa (deflación), los precios bajan. El pico de 2022 vino de la energía tras la invasión de Ucrania.',
+      'Cuánto suben los precios en un año. Un 3 % significa que lo que costaba 100 € pasa a costar 103 €.',
     source: 'INE, Índice de Precios de Consumo',
     values: series([
       3.43, 3.59, 3.07, 3.04, 3.04, 3.37, 3.52, 2.79, 4.08, -0.29, 1.8, 3.2, 2.45, 1.41, -0.15, -0.5, -0.2, 1.96,
@@ -125,7 +125,7 @@ export const STATS = [
     kind: 'line',
     note: 'Media anual de la tasa de paro (2000-2001 con la metodología anterior).',
     explain:
-      'De cada 100 personas que trabajan o buscan trabajo (población activa), cuántas no encuentran empleo. No incluye a jubilados ni estudiantes que no buscan. Llegó al 26 % en 2013, en plena crisis financiera, y desde entonces baja, aunque sigue entre las más altas de Europa.',
+      'De cada 100 personas que quieren trabajar, cuántas no encuentran empleo.',
     source: 'INE, Encuesta de Población Activa (EPA)',
     values: series([
       13.79, 10.35, 11.45, 11.48, 10.96, 9.15, 8.45, 8.23, 11.25, 17.86, 19.86, 21.39, 24.79, 26.1, 24.44, 22.06,
@@ -140,7 +140,7 @@ export const STATS = [
     kind: 'line',
     note: 'Deuda de las administraciones públicas a final de año (Protocolo de Déficit Excesivo).',
     explain:
-      'Todo lo que deben el Estado, las comunidades, los ayuntamientos y la Seguridad Social, comparado con lo que produce el país en un año (PIB). Un 100 % significa que la deuda equivale a un año entero de producción. Crece cuando se gasta más de lo que se ingresa (déficit): se disparó con la crisis de 2008 y con la pandemia de 2020.',
+      'Lo que deben las administraciones comparado con lo que produce el país en un año. Un 100 % es una deuda igual a un año de producción.',
     source: 'Banco de España',
     values: series([
       57.8, 54.1, 51.2, 47.7, 45.3, 42.4, 39.0, 35.7, 39.6, 53.1, 60.3, 69.5, 89.6, 100.0, 104.4, 102.5, 102.0,
@@ -157,7 +157,7 @@ export const STATS = [
     order: CORRUPTION_ORDER,
     note: 'Tramas, detenciones, condenas y encarcelamientos por corrupción recogidos en esta cronología.',
     explain:
-      'Cuántos hechos de corrupción de la cronología ocurren cada año (cuando estalla una trama, una detención, una condena o una entrada en prisión), con el color del partido implicado. Mide la atención mediática y judicial, no la corrupción real: un caso puede tardar años en salir a la luz y aparece varias veces (cuando estalla y cuando se juzga).',
+      'Casos de corrupción de la cronología por año, con el color del partido implicado. Un mismo caso puede salir al estallar y al juzgarse.',
     source: 'Elaboración propia a partir de la cronología de esta web',
     values: corruption,
   },

@@ -55,7 +55,6 @@ export default function Stats({ onYear }) {
                     <th>
                       <button className="link" onClick={() => onYear(y)}>
                         {y}
-                        {y === 2025 ? '*' : ''}
                       </button>
                     </th>
                     <td>
@@ -72,7 +71,6 @@ export default function Stats({ onYear }) {
               })}
             </tbody>
           </table>
-          <p className="stats-foot">* 2025: dato provisional.</p>
         </div>
       ) : (
         <div className="stats-grid">
@@ -91,8 +89,9 @@ export default function Stats({ onYear }) {
       )}
 
       <p className="stats-foot">
-        Cifras aproximadas y redondeadas a partir de las series públicas citadas; 2025 es provisional. Contrástalas
-        antes de citarlas. Los datos están en <code>src/data/stats.js</code>.
+        Series oficiales contrastadas en noviembre de 2026 (INE, Banco de España y Ministerio de Vivienda),
+        redondeadas a un decimal. El paro de 2000 y 2001 usa la metodología anterior de la EPA. Los datos y sus
+        fuentes están en <code>src/data/stats.js</code>.
       </p>
     </section>
   );

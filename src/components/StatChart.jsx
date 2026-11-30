@@ -158,10 +158,7 @@ export default function StatChart({ stat, onYear }) {
       {hover != null && (
         <div className="tip" style={{ left: `${(xOf(hover) / W) * 100}%` }} role="status">
           <strong>{stat.fmt(hv)}</strong>
-          <span>
-            {YEARS[hover]}
-            {YEARS[hover] === 2025 ? ' (provisional)' : ''}
-          </span>
+          <span>{YEARS[hover]}</span>
           {hg && (
             <span className="tip-gov">
               <i style={{ background: partyColor(hg.party) }} />

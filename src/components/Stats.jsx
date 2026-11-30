@@ -20,7 +20,7 @@ export default function Stats({ onYear }) {
   const govs = mergedGovernments().filter((g) => !g.to || g.to > '2000-01-01');
 
   return (
-    <section className="stats">
+    <section className={`stats ${table ? 'is-table' : ''}`}>
       <div className="stats-head">
         <div>
           <h2>Los temas más polémicos, año a año</h2>

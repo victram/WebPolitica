@@ -1271,3 +1271,43 @@ input[type='search']:focus {
 .chart .stack.on {
   filter: brightness(1.12);
 }
+
+/* Tabla de estadísticas: ocupa todo el ancho de la ventana y nunca hace scroll horizontal */
+.stats.is-table {
+  max-width: none;
+}
+.stats.is-table .stats-head,
+.stats.is-table > .stats-foot {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.stats.is-table .stats-head {
+  margin-bottom: 18px;
+}
+.stats-table-wrap {
+  overflow: visible;
+}
+.stats-table {
+  table-layout: auto;
+}
+.stats-table th,
+.stats-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stats-table tbody th {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .stats-table {
+    font-size: 11px;
+  }
+  .stats-table th,
+  .stats-table td {
+    padding: 5px 4px;
+  }
+  .stats-table thead th {
+    font-size: 10px;
+  }
+}
